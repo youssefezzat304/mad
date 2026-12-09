@@ -1,7 +1,25 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "mad"
 version = "0.1.0"
-description = "Add your description here"
+description = "Multimodal Arousal Detector reproduction using Sleepwalker"
 readme = "README.md"
+license-files = ["LICENSES/*.txt"]
 requires-python = ">=3.13"
-dependencies = []
+dependencies = ["sleepwalker", "torch", "numpy", "pandas>=2.2,<3", "scipy"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.uv.sources]
+sleepwalker = { path = "sleepwalker", editable = true }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
