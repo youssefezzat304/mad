@@ -1,0 +1,3 @@
+[submodule "sleepwalker"]
+	path = sleepwalker
+	url = https://github.com/sleepwalker-team/sleepwalker.git
